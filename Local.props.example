@@ -1,0 +1,11 @@
+<!-- Copy this file to Local.props (gitignored) and set the paths for this machine. Every project imports it. -->
+<Project>
+  <PropertyGroup>
+    <!-- The Meitou version folder (the one that holds Meitou.Core.dll), e.g. <Meitou install folder>/versions/0.49.1.
+         The tests load the engine's assemblies from it at run time; it is only read. -->
+    <MeitouGameDir></MeitouGameDir>
+    <!-- The Steam Workshop folder for Vehicle Framework (3851326722), under steamapps/workshop/content/233860/.
+         VehicleFramework.dll is referenced from it and never copied. -->
+    <VehicleFrameworkDir></VehicleFrameworkDir>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Machine-specific paths: copy Local.props.example to Local.props (gitignored) at the repo root. -->
+  <Import Project="$(MSBuildThisFileDirectory)../../Local.props" Condition="Exists('$(MSBuildThisFileDirectory)../../Local.props')" />
+
+  <!-- Headless runs with the mods' data phase run first (mod-check leaves it out): mod-check's comparison, a plain run, and a
+       save and load part way. Compiled against the installed game's assemblies, which are never copied. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <OutDir>$(MSBuildThisFileDirectory)out\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="MeitouGameDir" Value="$(MeitouGameDir)" />
+    <Compile Include="Program.cs" />
+    <Reference Include="Meitou.Core"><HintPath>$(MeitouGameDir)/Meitou.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Data"><HintPath>$(MeitouGameDir)/Meitou.Data.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MeitouClient"><HintPath>$(MeitouGameDir)/MeitouClient.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Meitou.Simulation"><HintPath>$(MeitouGameDir)/Meitou.Simulation.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- Stops early with a clear message when Local.props does not set a required path. -->
+  <Target Name="RequireLocalProps" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(MeitouGameDir)' == ''" Text="MeitouGameDir is not set: copy Local.props.example to Local.props at the repo root and set it." />
+  </Target>
+
+</Project>

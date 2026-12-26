@@ -1,0 +1,14 @@
+{
+  // Test fixture only: run by tools/fixture/run.sh, never installed.
+  "id": "mvt-fixture",
+  "apiVersion": 10,
+  "version": "0.0.1",
+  "assemblies": ["TowingFixture.dll"],
+  "entry": "TowingFixture.FixtureMod",
+  "dependencies": [
+    { "id": "VehicleFramework", "version": ">=0.4.3" },
+    { "id": "meitou-vehicles", "version": ">=0.1.0" },
+    { "id": "meitou-towing", "version": ">=0.0.1" }
+  ],
+  "loadAfter": ["meitou-towing"]
+}

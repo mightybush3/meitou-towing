@@ -1,0 +1,14 @@
+{
+  // M0 test mod. Links Meitou Vehicle Framework (AGPL-3.0), so this mod is AGPL-3.0 too.
+  "id": "meitou-towing",
+  "apiVersion": 10,
+  "version": "0.0.1",
+  "gameVersion": ">=0.49.1 <0.50.0",
+  "assemblies": ["MeitouTowing.dll"],
+  "entry": "MeitouTowing.TowingMod",
+  "dependencies": [
+    { "id": "VehicleFramework", "version": ">=0.4.3 <0.5.0" },
+    { "id": "meitou-vehicles", "version": ">=0.1.0" }
+  ],
+  "loadAfter": ["VehicleFramework", "meitou-vehicles"]
+}

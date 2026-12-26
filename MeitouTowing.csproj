@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Machine-specific paths: copy Local.props.example to Local.props (gitignored) at the repo root. -->
+  <Import Project="$(MSBuildThisFileDirectory)Local.props" Condition="Exists('$(MSBuildThisFileDirectory)Local.props')" />
+
+  <!-- M0: a towed trailer on Vehicle Framework 0.4.3 through its public API only. The built mod folder is out/MeitouTowing/;
+       nothing is installed. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>MeitouTowing</AssemblyName>
+    <RootNamespace>MeitouTowing</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <OutDir>$(MSBuildThisFileDirectory)out\MeitouTowing\</OutDir>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Meitou.References" Version="0.49.1" />
+    <!-- AGPL-3.0, the installed Workshop build; referenced only (read, never copied), the game loads its own. -->
+    <Reference Include="VehicleFramework">
+      <HintPath>$(VehicleFrameworkDir)/VehicleFramework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="data/MeitouTowing.mod" Link="MeitouTowing.mod" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Stops early with a clear message when Local.props does not set a required path. -->
+  <Target Name="RequireLocalProps" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(VehicleFrameworkDir)' == ''" Text="VehicleFrameworkDir is not set: copy Local.props.example to Local.props at the repo root and set it." />
+  </Target>
+
+</Project>

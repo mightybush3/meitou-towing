@@ -1,0 +1,8 @@
+bin/
+obj/
+out/
+
+# Local files, never published
+testdata/
+upstream-build/
+Local.props
